@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -5,21 +6,30 @@
 <title>트림2반 작업 스케줄 조회</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<!-- ✅ PWA(홈화면 아이콘/앱처럼 실행) -->
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#111111">
-
-<!-- ✅ iOS(아이폰) 홈화면 아이콘/앱모드 -->
+<meta name="theme-color" content="#285640">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="T2B">
 <link rel="apple-touch-icon" href="icon-192.png">
-
-<!-- ✅ Android/브라우저 탭 아이콘 -->
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 
 <style>
+:root{
+  --winter-bg:#f5f7f5;
+  --winter-green:#285640;
+  --winter-green-dark:#1f4533;
+  --winter-gold:#d8c49b;
+  --winter-text:#26382e;
+  --winter-muted:#78877d;
+  --winter-border:#e5eae5;
+}
+
+*{
+  box-sizing:border-box;
+}
+
 body{
   margin:0;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
@@ -28,170 +38,225 @@ body{
 }
 
 /* =========================================
-   🌕 2026 추석 테마
-   9/18 ~ 9/28에만 자동 적용
+   🎄 크리스마스 테마
+   12월 1일 ~ 12월 31일 자동 적용
 ========================================= */
 
-body.chuseok-theme{
+body.christmas-theme{
   background:
     radial-gradient(
-      circle at 88% 5%,
-      rgba(244,196,92,.16) 0,
-      rgba(244,196,92,.08) 90px,
-      transparent 190px
+      circle at 50% 0%,
+      rgba(216,196,155,.15),
+      transparent 330px
     ),
     linear-gradient(
       180deg,
-      #faf8f1 0%,
-      #f7f5ef 45%,
-      #f5f5f7 100%
+      #f8faf8 0%,
+      #f5f7f5 55%,
+      #f2f5f2 100%
     );
+  background-attachment:fixed;
 }
 
-body.chuseok-theme::before{
-  content:"🌕";
+/* 눈 내리는 효과 - 작은 눈송이 */
+body.christmas-theme::before,
+body.christmas-theme::after{
+  content:"";
   position:fixed;
-  top:8px;
-  right:13px;
-  font-size:38px;
-  opacity:.78;
-  z-index:0;
+  inset:-100px 0 0;
   pointer-events:none;
-  filter:drop-shadow(0 3px 8px rgba(170,120,40,.15));
+  z-index:0;
+  background-repeat:repeat;
 }
 
-body.chuseok-theme .container{
+body.christmas-theme::before{
+  opacity:.48;
+  background-image:
+    radial-gradient(3px 3px at 40px 60px,rgba(255,255,255,.95) 50%,transparent 100%),
+    radial-gradient(2px 2px at 120px 180px,rgba(255,255,255,.9) 50%,transparent 100%),
+    radial-gradient(3px 3px at 220px 100px,rgba(255,255,255,.85) 50%,transparent 100%),
+    radial-gradient(2px 2px at 300px 250px,rgba(255,255,255,.9) 50%,transparent 100%),
+    radial-gradient(3px 3px at 380px 150px,rgba(255,255,255,.9) 50%,transparent 100%);
+  background-size:420px 320px;
+  animation:snowFall 18s linear infinite;
+}
+
+body.christmas-theme::after{
+  opacity:.28;
+  background-image:
+    radial-gradient(2px 2px at 80px 40px,rgba(190,210,199,.9) 50%,transparent 100%),
+    radial-gradient(3px 3px at 180px 220px,rgba(255,255,255,.9) 50%,transparent 100%),
+    radial-gradient(2px 2px at 280px 120px,rgba(255,255,255,.9) 50%,transparent 100%),
+    radial-gradient(2px 2px at 360px 280px,rgba(190,210,199,.8) 50%,transparent 100%);
+  background-size:390px 350px;
+  animation:snowFall 27s linear infinite;
+}
+
+@keyframes snowFall{
+  from{
+    transform:translateY(-100px);
+  }
+  to{
+    transform:translateY(450px);
+  }
+}
+
+/* 본문을 눈 효과보다 위에 표시 */
+body.christmas-theme .container,
+body.christmas-theme .help-btn,
+body.christmas-theme .toast{
   position:relative;
   z-index:1;
 }
 
-body.chuseok-theme .card{
-  background:rgba(255,255,255,.92);
-  border:1px solid rgba(205,177,113,.20);
+body.christmas-theme .container{
+  z-index:2;
+}
+
+/* 카드 */
+body.christmas-theme .card{
+  background:rgba(255,255,255,.94);
+  border:1px solid rgba(220,229,221,.85);
   box-shadow:
-    0 6px 18px rgba(100,80,40,.07),
-    0 1px 2px rgba(100,80,40,.04);
+    0 7px 22px rgba(43,73,53,.055),
+    0 1px 3px rgba(43,73,53,.035);
+  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(5px);
 }
 
-body.chuseok-theme h2{
-  color:#493c2b;
+body.christmas-theme h2{
+  color:var(--winter-green-dark);
 }
 
-body.chuseok-theme .primary{
+/* 메인 버튼 */
+body.christmas-theme button.primary{
   background:linear-gradient(
     135deg,
-    #8d7650,
-    #b39764
+    #315f46,
+    #244b37
   );
-  box-shadow:0 3px 8px rgba(130,100,50,.18);
+  color:#fff;
+  box-shadow:0 3px 9px rgba(40,86,64,.18);
 }
 
-body.chuseok-theme .ghost{
-  border-color:#d9cdb6;
-  background:#fffdf8;
-  color:#493c2b;
+/* 보조 버튼 */
+body.christmas-theme button.ghost{
+  border-color:#dce5dc;
+  background:#fbfcfb;
+  color:#425849;
 }
 
-body.chuseok-theme .notice-toggle{
-  background:#fcfaf4;
-  border-color:#e8dfcf;
-}
-
-body.chuseok-theme .notice .tag{
-  background:#8d7650;
-}
-
-body.chuseok-theme thead th{
-  background:#fbfaf6;
-  border-bottom-color:#e5dccb;
-}
-
-body.chuseok-theme .name-col{
-  background:#f4f0e6;
-}
-
-body.chuseok-theme tbody td.name-col{
-  background:#f4f0e6;
-}
-
-body.chuseok-theme .round-1{
-  color:#66502c;
-}
-
-body.chuseok-theme .round-2{
-  color:#355b72;
-}
-
-body.chuseok-theme .round-3{
-  color:#42695d;
-}
-
-body.chuseok-theme .round-4{
-  color:#59616b;
-}
-
-body.chuseok-theme .help-btn{
-  background:linear-gradient(
-    135deg,
-    #8d7650,
-    #b39764
-  );
-}
-
-body.chuseok-theme .swipe-hint{
-  color:#796b58;
-}
-
-body.chuseok-theme .settings-title{
-  color:#493c2b;
-}
-
-
-/* =========================================
-   🌾 추석 상단 장식
-========================================= */
-
-.chuseok-banner{
+/* 상단 크리스마스 배너 */
+.christmas-banner{
   display:none;
 }
 
-body.chuseok-theme .chuseok-banner{
+body.christmas-theme .christmas-banner{
   display:block;
   text-align:center;
-  margin:-4px 0 9px;
-  font-size:12px;
-  color:#806b48;
-  letter-spacing:-.2px;
+  margin:-3px 0 12px;
+  padding:8px 0 5px;
   user-select:none;
 }
 
-.chuseok-banner .line{
+.christmas-banner .main-line{
   display:flex;
-  align-items:center;
   justify-content:center;
-  gap:7px;
+  align-items:center;
+  gap:9px;
+  color:#315b43;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:1.3px;
 }
 
-.chuseok-banner .line::before,
-.chuseok-banner .line::after{
-  content:"";
-  height:1px;
-  width:34px;
-  background:linear-gradient(
-    90deg,
-    transparent,
-    #d7c49e
-  );
+.christmas-banner .sub-line{
+  margin-top:4px;
+  color:#a18b63;
+  font-size:9px;
+  letter-spacing:2px;
 }
 
-.chuseok-banner .line::after{
-  background:linear-gradient(
-    90deg,
-    #d7c49e,
-    transparent
-  );
+.christmas-banner .ornament{
+  color:#c5ad7d;
+  font-size:12px;
 }
 
+/* 공지 */
+body.christmas-theme .notice-toggle{
+  background:#f8faf8;
+  border-color:#e6ece6;
+}
+
+body.christmas-theme .notice-toggle .left{
+  color:#344c3c;
+}
+
+body.christmas-theme .notice .tag{
+  background:#315f46;
+}
+
+/* 표 */
+body.christmas-theme thead th{
+  background:#f7faf7;
+  border-bottom-color:#dfe8df;
+}
+
+body.christmas-theme .name-col{
+  background:#edf3ed;
+}
+
+body.christmas-theme tbody td.name-col{
+  background:#edf3ed;
+}
+
+body.christmas-theme .round-1{
+  color:#426b55;
+}
+
+body.christmas-theme .round-2{
+  color:#536d91;
+}
+
+body.christmas-theme .round-3{
+  color:#477c70;
+}
+
+body.christmas-theme .round-4{
+  color:#65717a;
+}
+
+body.christmas-theme .help-btn{
+  background:linear-gradient(135deg,#315f46,#244b37);
+  box-shadow:0 5px 13px rgba(40,86,64,.25);
+}
+
+body.christmas-theme .swipe-hint{
+  color:#78877d;
+}
+
+body.christmas-theme .settings-title{
+  color:#315640;
+}
+
+/* 상단 날짜 */
+body.christmas-theme .dow{
+  color:#78877d;
+}
+
+/* 토스트 아이콘 */
+body.christmas-theme .toast-icon{
+  background:linear-gradient(135deg,#315f46,#6d9679);
+  box-shadow:0 10px 25px rgba(49,95,70,.25);
+}
+
+/* 눈 효과 접근성 */
+@media(prefers-reduced-motion:reduce){
+  body.christmas-theme::before,
+  body.christmas-theme::after{
+    animation:none;
+  }
+}
 
 /* =========================================
    기존 스타일
@@ -217,7 +282,7 @@ h2{
   text-align:center;
 }
 
-input, select{
+input,select{
   padding:6px 10px;
   font-size:14px;
   border-radius:8px;
@@ -256,7 +321,6 @@ button.ghost{
   flex-wrap:wrap;
 }
 
-/* ✅ 날짜 옆 요일 */
 .dow{
   font-size:15px;
   font-weight:500;
@@ -264,10 +328,7 @@ button.ghost{
   margin-left:6px;
 }
 
-/* =========================
-   ✅ 공지 접기/펼치기 UI
-========================= */
-
+/* 공지 */
 .notice-card{
   padding:10px;
   margin-bottom:12px;
@@ -337,10 +398,7 @@ button.ghost{
   margin-top:8px;
 }
 
-/* =========================
-   ✅ 모바일 표
-========================= */
-
+/* 모바일 표 */
 .table-wrap{
   overflow-x:auto;
   margin-top:8px;
@@ -366,7 +424,6 @@ th{
   background:#fafafa;
 }
 
-/* ✅ 헤더 sticky */
 thead th{
   position:sticky;
   top:0;
@@ -374,73 +431,52 @@ thead th{
   border-bottom:2px solid #e5e5e5;
 }
 
-/* ✅ 이름칸 sticky */
 .name-col{
   position:sticky;
   left:0;
   background:#f3f4f6;
   font-weight:700;
   z-index:6;
-
   width:48px;
   max-width:48px;
-
   box-shadow:6px 0 10px rgba(0,0,0,.06);
 }
 
-/* 헤더 이름칸 */
 thead th.name-col{
   z-index:10;
 }
 
-/* 1R~4R 사이 얇은 세로선 */
 th:not(.name-col),
 td:not(.name-col){
   border-left:1px solid #eee;
 }
 
-/* 라운드 시인성 */
-.round-1{
-  color:#4c1d95;
-}
+.round-1{color:#4c1d95;}
+.round-2{color:#1e40af;}
+.round-3{color:#0f766e;}
+.round-4{color:#334155;}
 
-.round-2{
-  color:#1e40af;
-}
-
-.round-3{
-  color:#0f766e;
-}
-
-.round-4{
-  color:#334155;
-}
-
-/* 휴무 표시 */
 .off{
   color:#c00;
   font-weight:800;
 }
 
-/* 지브라 */
 tbody tr:nth-child(even) td:not(.name-col){
   background:#fcfcfd;
 }
 
 tbody tr:nth-child(odd) td:not(.name-col){
-  background:#ffffff;
+  background:#fff;
 }
 
 tbody td.name-col{
   background:#f3f4f6;
 }
 
-/* 터치 강조 */
 tbody tr:active td{
   background:#f1f7ff;
 }
 
-/* ✅ 행 선택 */
 tr.row-selected td{
   background:#eaf3ff !important;
 }
@@ -449,7 +485,6 @@ tr.row-selected td.name-col{
   background:#dbeaff !important;
 }
 
-/* ✅ 내 이름 */
 tr.my-row td{
   background:#fff9d6 !important;
 }
@@ -458,7 +493,7 @@ tr.my-row td.name-col{
   background:#fff1b8 !important;
 }
 
-/* ❓ 도움말 */
+/* 도움말 */
 .help-btn{
   position:fixed;
   right:14px;
@@ -475,10 +510,7 @@ tr.my-row td.name-col{
   z-index:50;
 }
 
-/* =========================
-   ✅ 설정 카드
-========================= */
-
+/* 설정 */
 .settings-title{
   font-size:14px;
   font-weight:800;
@@ -513,184 +545,124 @@ tr.my-row td.name-col{
   user-select:none;
 }
 
-/* =========================
-   ✅ 날짜 변경 피드백
-========================= */
-
+/* 날짜 변경 피드백 */
 .date-flash{
-  animation:flash 0.25s ease;
+  animation:flash .25s ease;
 }
 
 @keyframes flash{
-  from{
-    background:#eaf3ff;
-  }
-  to{
-    background:transparent;
-  }
+  from{background:#eaf3ff;}
+  to{background:transparent;}
 }
 
-/* =========================
-   ✅ 프리미엄 토스트
-========================= */
-
+/* 토스트 */
 .toast{
   position:fixed;
   top:50%;
   left:50%;
-
-  transform:
-    translate(-50%, -50%)
-    scale(.92);
-
-  width:min(78%, 320px);
-
+  transform:translate(-50%,-50%) scale(.92);
+  width:min(78%,320px);
   background:rgba(255,255,255,.88);
-
   backdrop-filter:blur(18px);
   -webkit-backdrop-filter:blur(18px);
-
   border:1px solid rgba(255,255,255,.55);
-
   border-radius:30px;
-
   padding:28px 24px;
-
   box-shadow:
     0 18px 45px rgba(0,0,0,.18),
     0 4px 12px rgba(0,0,0,.08);
-
   z-index:9999;
-
   opacity:0;
   pointer-events:none;
-
   transition:
     opacity .45s ease,
     transform .45s cubic-bezier(.2,.8,.2,1);
-
   text-align:center;
 }
 
 .toast.show{
   opacity:1;
-
-  transform:
-    translate(-50%, -50%)
-    scale(1);
+  transform:translate(-50%,-50%) scale(1);
 }
 
 .toast.hide{
   opacity:0;
-
-  transform:
-    translate(-50%, -50%)
-    scale(.88);
+  transform:translate(-50%,-50%) scale(.88);
 }
 
 .toast-icon{
   width:72px;
   height:72px;
-
   margin:0 auto 18px;
-
   border-radius:50%;
-
-  background:
-    linear-gradient(135deg,#4facfe,#7b5cff);
-
+  background:linear-gradient(135deg,#4facfe,#7b5cff);
   display:flex;
   align-items:center;
   justify-content:center;
-
   color:#fff;
   font-size:42px;
   font-weight:900;
-
-  box-shadow:
-    0 10px 25px rgba(91,114,255,.35);
+  box-shadow:0 10px 25px rgba(91,114,255,.35);
 }
 
 .toast-title{
   font-size:17px;
   font-weight:900;
   color:#111;
-
   margin-bottom:10px;
-
-  letter-spacing:-0.4px;
+  letter-spacing:-.4px;
 }
 
 .toast-desc{
   font-size:15px;
   line-height:1.5;
   color:#555;
-
   word-break:keep-all;
 }
 </style>
 
-<!-- ✅ GA4 -->
+<!-- GA4 -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-KETWK2RT0T"></script>
-
 <script>
-window.dataLayer = window.dataLayer || [];
-
-function gtag(){
-  dataLayer.push(arguments);
-}
-
-gtag('js', new Date());
-
-gtag('config', 'G-KETWK2RT0T', {
-  anonymize_ip: true
-});
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-KETWK2RT0T',{anonymize_ip:true});
 </script>
-
 </head>
 
 <body>
-
 <div class="container">
 
-  <!-- 🌕 추석 장식 -->
-  <div class="chuseok-banner">
-    <div class="line">
-      🌾 즐거운 추석 연휴 보내세요 ~ 🌾
+  <div class="christmas-banner">
+    <div class="main-line">
+      <span class="ornament">✧</span>
+      ❄ MERRY CHRISTMAS ❄
+      <span class="ornament">✧</span>
     </div>
+    <div class="sub-line">TRIM 2 TEAM · WINTER EDITION</div>
   </div>
 
-  <!-- ✅ 전체 스케줄 -->
   <div class="card">
-
-    <h2>🎄🎅 트림 2반 작업 스케줄 조회 🎅🎄</h2>
+    <h2>🎄 트림 2반 작업 스케줄 조회 🎄</h2>
 
     <div class="date-row">
-
       <input type="date" id="dayDate">
-
       <span id="dowLabel" class="dow"></span>
-
-      <button class="primary" onclick="renderDay()">
-        조회
-      </button>
-
+      <button class="primary" onclick="renderDay()">조회</button>
     </div>
 
     <div class="swipe-hint">
-      🔥 <b>날짜별 LH B필라 1R 기준으로 이름이 정렬됩니다</b>🔥
+      <b>❄ 날짜별 LH B필라 1R 기준으로 이름이 정렬됩니다 ❄</b>
       <br>
-      👈 왼쪽으로 스와이프 하면 다음날로 넘어갑니다 👈
+      👈 왼쪽으로 스와이프 하면 다음날로 넘어갑니다
     </div>
 
     <div id="dayWarn" class="warning"></div>
 
     <div class="table-wrap">
-
       <table>
-
         <thead>
-
           <tr>
             <th class="name-col">이름</th>
             <th>1R</th>
@@ -698,1938 +670,726 @@ gtag('config', 'G-KETWK2RT0T', {
             <th>3R</th>
             <th>4R</th>
           </tr>
-
         </thead>
-
         <tbody id="dayBody"></tbody>
-
       </table>
-
     </div>
-
   </div>
 
-
-  <!-- ✅ 내 이름 설정 -->
   <div class="card" id="settingsCard">
-
-    <div class="settings-title">
-      ⚙️ 내 이름 설정
-    </div>
+    <div class="settings-title">⚙️ 내 이름 설정</div>
 
     <div class="settings-row">
-
       <select id="myNameSelect">
         <option value="">(선택 안 함)</option>
       </select>
 
-      <button
-        class="primary"
-        type="button"
-        onclick="saveMyNameFromSelect()">
-        저장
-      </button>
-
-      <button
-        class="ghost"
-        type="button"
-        onclick="clearMyName()">
-        삭제
-      </button>
-
+      <button class="primary" type="button" onclick="saveMyNameFromSelect()">저장</button>
+      <button class="ghost" type="button" onclick="clearMyName()">삭제</button>
     </div>
 
     <div class="settings-hint">
       내 이름을 저장하면 다음 접속부터 <b>노랑색</b>으로 표시됩니다.<br>
-      다른사람의 이름을 클릭하면 <b>하늘색</b>으로 표시됩니다.
+      다른 사람의 이름을 클릭하면 <b>하늘색</b>으로 표시됩니다.
     </div>
 
-
-    <!-- ✅ 공지 -->
     <div class="card notice-card">
-
       <h2>📌 공지</h2>
 
-      <div
-        class="notice-toggle"
-        id="noticeToggle">
-
+      <div class="notice-toggle" id="noticeToggle">
         <div class="left">
           🌟 공지 🌟
           <span id="noticeCount">0</span>건
         </div>
-
-        <div
-          class="right"
-          id="noticeArrow">
-          ▼
-        </div>
-
+        <div class="right" id="noticeArrow">▼</div>
       </div>
 
-      <div
-        class="notice-body"
-        id="noticeBody">
-
-        <div
-          class="notice"
-          id="noticeBox">
-        </div>
-
-        <div
-          class="footer"
-          id="footerBox">
-        </div>
-
+      <div class="notice-body" id="noticeBody">
+        <div class="notice" id="noticeBox"></div>
+        <div class="footer" id="footerBox"></div>
       </div>
-
     </div>
-
   </div>
-
 </div>
 
-
-<button
-  class="help-btn"
-  id="helpBtn">
-  ?
-</button>
-
-<div
-  id="toast"
-  class="toast">
-</div>
-
+<button class="help-btn" id="helpBtn">?</button>
+<div id="toast" class="toast"></div>
 
 <script>
+/* 공지/버전 */
+const APP_VERSION="v6_1";
+const LAST_UPDATED="2026-10-31";
 
-/* =========================
-   0) 공지/버전
-========================= */
-
-const APP_VERSION = "v6_1";
-
-const LAST_UPDATED = "2026-10-31";
-
-const NOTICE_LINES = [
+const NOTICE_LINES=[
   "월 ~ 토요일(특근) 조회 가능 / 일요일 휴무"
 ];
 
-
 function renderNotice(){
+  document.getElementById("noticeCount").textContent=NOTICE_LINES.length;
 
-  document.getElementById("noticeCount").textContent =
-    NOTICE_LINES.length;
-
-  const el =
-    document.getElementById("noticeBox");
-
-  el.innerHTML =
-    NOTICE_LINES.map(t =>
-      `<div style="margin:4px 0;">
+  document.getElementById("noticeBox").innerHTML=
+    NOTICE_LINES.map(t=>`
+      <div style="margin:4px 0;">
         <span class="tag">🍀</span> ${t}
-      </div>`
-    ).join("");
+      </div>
+    `).join("");
 
-  document.getElementById("footerBox").textContent =
+  document.getElementById("footerBox").textContent=
     `최종 수정일: ${LAST_UPDATED}`;
 }
 
-
 /* 공지 접기/펼치기 */
-
-let noticeOpen = false;
-
+let noticeOpen=false;
 
 function setNotice(open){
-
-  noticeOpen = open;
-
-  document.getElementById("noticeBody").style.display =
-    open ? "block" : "none";
-
-  document.getElementById("noticeArrow").textContent =
-    open ? "▲" : "▼";
+  noticeOpen=open;
+  document.getElementById("noticeBody").style.display=open?"block":"none";
+  document.getElementById("noticeArrow").textContent=open?"▲":"▼";
 }
 
+document.getElementById("noticeToggle").addEventListener("click",()=>{
+  setNotice(!noticeOpen);
+});
 
-document
-  .getElementById("noticeToggle")
-  .addEventListener("click", ()=>{
-    setNotice(!noticeOpen);
-  });
+/* 크리스마스 테마 자동 적용 */
+function applyChristmasTheme(){
+  const today=new Date();
 
+  const month=today.getMonth()+1;
 
-/* =========================
-   🌕 추석 테마 자동 적용
-   2026-09-18 ~ 2026-09-28
-========================= */
-
-function applyChuseokTheme(){
-
-  const today =
-    new Date();
-
-  const todayIso =
-    today.getFullYear()
-    + "-"
-    + String(
-        today.getMonth()+1
-      ).padStart(2,"0")
-    + "-"
-    + String(
-        today.getDate()
-      ).padStart(2,"0");
-
-  const start =
-    "2026-09-18";
-
-  const end =
-    "2026-09-28";
-
-  if(
-    todayIso >= start &&
-    todayIso <= end
-  ){
-
-    document.body.classList.add(
-      "chuseok-theme"
-    );
-
-  }else{
-
-    document.body.classList.remove(
-      "chuseok-theme"
-    );
-
-  }
-
+  document.body.classList.toggle(
+    "christmas-theme",
+    month===12
+  );
 }
 
-
-/* =========================
-   1) 날짜 유틸
-========================= */
-
+/* 날짜 유틸 */
 function parseDate(v){
-
-  if(!v) return null;
-
-  const [y,m,d] =
-    v.split('-').map(Number);
-
-  return new Date(y, m-1, d);
+  if(!v)return null;
+  const [y,m,d]=v.split("-").map(Number);
+  return new Date(y,m-1,d);
 }
-
 
 function pad2(n){
-  return String(n).padStart(2,'0');
+  return String(n).padStart(2,"0");
 }
-
 
 function isoLocal(d){
-
-  return d.getFullYear()
-    + "-"
-    + pad2(d.getMonth()+1)
-    + "-"
-    + pad2(d.getDate());
+  return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate());
 }
-
 
 function getDowKor(d){
-
-  const days =
-    ["일","월","화","수","목","금","토"];
-
-  return days[d.getDay()];
+  return ["일","월","화","수","목","금","토"][d.getDay()];
 }
-
 
 function updateDowLabel(){
-
-  const d =
-    parseDate(
-      document.getElementById("dayDate").value
-    );
-
-  const el =
-    document.getElementById("dowLabel");
-
-  el.textContent =
-    d ? `(${getDowKor(d)})` : "";
+  const d=parseDate(document.getElementById("dayDate").value);
+  document.getElementById("dowLabel").textContent=
+    d?`(${getDowKor(d)})`:"";
 }
 
+/* 기본 설정 */
+const START=parseDate("2026-01-05");
 
-/* =========================
-   2) 기본 설정
-========================= */
-
-const START =
-  parseDate("2026-01-05");
-
-
-/* 휴무 */
-
-const HOLIDAYS = [
-  "2026-02-14",
-  "2026-02-16",
-  "2026-02-17",
-  "2026-02-18",
-  "2026-02-19",
-  "2026-05-01",
-  "2026-05-02",
-  "2026-05-04",
-  "2026-05-05",
-  "2026-06-03",
-  "2026-08-01",
-  "2026-08-03",
-  "2026-08-04",
-  "2026-08-05",
-  "2026-08-06",
-  "2026-08-07",
-  "2026-08-08",
-  "2026-08-22",
-  "2026-08-28",
-  "2026-09-24",
-  "2026-09-25",
-  "2026-09-26",
-  "2026-09-27",
-  "2026-09-28",
-  "2026-10-24",
-  "2026-11-07",
-  "2026-11-14"
+const HOLIDAYS=[
+  "2026-02-14","2026-02-16","2026-02-17","2026-02-18","2026-02-19",
+  "2026-05-01","2026-05-02","2026-05-04","2026-05-05",
+  "2026-06-03","2026-08-01","2026-08-03","2026-08-04",
+  "2026-08-05","2026-08-06","2026-08-07","2026-08-08",
+  "2026-08-22","2026-08-28","2026-09-24","2026-09-25",
+  "2026-09-26","2026-09-27","2026-09-28","2026-10-24",
+  "2026-11-07","2026-11-14"
 ];
 
-
-/* 라운드 휴무 */
-
-const ROUND_OFF = {
-
-  "2026-01-22": [4],
-
-  "2026-04-02": [4],
-
-  "2026-08-26": [4],
-  "2026-11-06": [4]
-
+const ROUND_OFF={
+  "2026-01-22":[4],
+  "2026-04-02":[4],
+  "2026-08-26":[4],
+  "2026-11-06":[4]
 };
 
-
-/* =========================
-   3) 데이터
-========================= */
-
-const DATA_V1 = {
-
-  from: "2026-01-05",
-
-  to: "2026-01-18",
-
-  baseDate: "2026-01-13",
-
-  baseTask: "LH휀다",
-
-  basePerson: "갑수",
-
-  workers: [
-    "영훈","갑수","기백","우빈","승호",
-    "웅기","학현","범성","성해",
-    "응규","영환","상건","재덕","옥연",
-    "수신","오채","은우","정훈","용남",
-    "성훈","원빈","길운","대현","진솔",
-    "준현","서진","이슬","민국","성천","충훈"
+/* 데이터 */
+const DATA_V1={
+  from:"2026-01-05",to:"2026-01-18",
+  baseDate:"2026-01-13",baseTask:"LH휀다",basePerson:"갑수",
+  workers:[
+    "영훈","갑수","기백","우빈","승호","웅기","학현","범성","성해",
+    "응규","영환","상건","재덕","옥연","수신","오채","은우","정훈",
+    "용남","성훈","원빈","길운","대현","진솔","준현","서진","이슬",
+    "민국","성천","충훈"
   ],
-
-  tasks: [
-    "LH휀다",
-    "LH B필라",
-    "L에어백투입",
-    "2조1번",
-    "LH C필라",
-    "SK주유구",
-    "멤버어스",
-    "LH A필라",
-    "마스터백",
-    "L도어탈거",
-    "낚1",
-    "범퍼가이드",
-    "2조2번",
-    "AS커버",
-    "LH 루1",
-    "LH 루2",
-    "RH 휀다",
-    "RH B필라",
-    "R에어백투입",
-    "RH C필라",
-    "R A필라",
-    "후드",
-    "3조1번",
-    "R도어탈거",
-    "하이드로닉체결",
-    "낚2",
-    "엔진어스",
-    "3조2번",
-    "RH 루1",
-    "RH 루2"
+  tasks:[
+    "LH휀다","LH B필라","L에어백투입","2조1번","LH C필라","SK주유구",
+    "멤버어스","LH A필라","마스터백","L도어탈거","낚1","범퍼가이드",
+    "2조2번","AS커버","LH 루1","LH 루2","RH 휀다","RH B필라",
+    "R에어백투입","RH C필라","R A필라","후드","3조1번","R도어탈거",
+    "하이드로닉체결","낚2","엔진어스","3조2번","RH 루1","RH 루2"
   ]
 };
 
-
-const DATA_V2 = {
-
-  from: "2026-01-19",
-
-  to: "2099-12-31",
-
-  baseDate: "2026-01-19",
-
-  baseTask: "LH휀다",
-
-  basePerson: "상건",
-
-  workers: [
-    "영훈","갑수","기백","우빈","승호",
-    "웅기","학현","범성","성해",
-    "응규","영환","상건","재덕","옥연",
-    "수신","오채","은우","정훈","용남",
-    "성훈","원빈","길운","대현","진솔",
-    "준현","문정","서진","이슬","민국","성천","충훈"
+const DATA_V2={
+  from:"2026-01-19",to:"2099-12-31",
+  baseDate:"2026-01-19",baseTask:"LH휀다",basePerson:"상건",
+  workers:[
+    "영훈","갑수","기백","우빈","승호","웅기","학현","범성","성해",
+    "응규","영환","상건","재덕","옥연","수신","오채","은우","정훈",
+    "용남","성훈","원빈","길운","대현","진솔","준현","문정","서진",
+    "이슬","민국","성천","충훈"
   ],
-
-  tasks: [
-    "LH휀다",
-    "LH B필라",
-    "L에어백투입",
-    "2조1번",
-    "LH C필라",
-    "SK주유구",
-    "멤버어스",
-    "LH A필라",
-    "마스터백",
-    "L도어탈거",
-    "낚1",
-    "범퍼가이드",
-    "2조2번",
-    "AS커버",
-    "족장(SCU)",
-    "LH 루1",
-    "LH 루2",
-    "RH 휀다",
-    "RH B필라",
-    "R에어백투입",
-    "RH C필라",
-    "R A필라",
-    "후드",
-    "3조1번",
-    "R도어탈거",
-    "하이드로닉체결",
-    "낚2",
-    "엔진어스",
-    "3조2번",
-    "RH 루1",
-    "RH 루2"
+  tasks:[
+    "LH휀다","LH B필라","L에어백투입","2조1번","LH C필라","SK주유구",
+    "멤버어스","LH A필라","마스터백","L도어탈거","낚1","범퍼가이드",
+    "2조2번","AS커버","족장(SCU)","LH 루1","LH 루2","RH 휀다",
+    "RH B필라","R에어백투입","RH C필라","R A필라","후드","3조1번",
+    "R도어탈거","하이드로닉체결","낚2","엔진어스","3조2번","RH 루1","RH 루2"
   ]
 };
 
-
-const DATA_V3 = {
-
-  from: "2026-05-06",
-
-  to: "2099-12-31",
-
-  baseDate: "2026-05-06",
-
-  baseTask: "LH휀다",
-
-  basePerson: "대현",
-
-  workers: [
-    "대현","진솔","준현","승호","서진","이슬",
-    "민국","성천","충훈",
-    "영훈","갑수","기백","우빈",
-    "학현","범성","성해","응규","영환",
-    "상건","재덕","옥연","수신","오채",
-    "은우","정훈","용남",
+const DATA_V3={
+  from:"2026-05-06",to:"2099-12-31",
+  baseDate:"2026-05-06",baseTask:"LH휀다",basePerson:"대현",
+  workers:[
+    "대현","진솔","준현","승호","서진","이슬","민국","성천","충훈",
+    "영훈","갑수","기백","우빈","학현","범성","성해","응규","영환",
+    "상건","재덕","옥연","수신","오채","은우","정훈","용남",
     "성훈","원빈","길운"
   ],
-
-  tasks: [
-    "LH휀다",
-    "LH B필라",
-    "L에어백투입",
-    "2조1번",
-    "LH C필라",
-    "SK주유구",
-    "멤버어스",
-    "LH A필라",
-    "마스터백",
-    "L도어탈거",
-    "낚1",
-    "범퍼가이드",
-    "2조2번",
-    "LH 루1",
-    "LH 루2",
-    "RH 휀다",
-    "RH B필라",
-    "R에어백투입",
-    "RH C필라",
-    "R A필라",
-    "후드",
-    "3조1번",
-    "R도어탈거",
-    "하이드로닉체결",
-    "낚2",
-    "엔진어스",
-    "3조2번",
-    "RH 루1",
-    "RH 루2"
+  tasks:[
+    "LH휀다","LH B필라","L에어백투입","2조1번","LH C필라","SK주유구",
+    "멤버어스","LH A필라","마스터백","L도어탈거","낚1","범퍼가이드",
+    "2조2번","LH 루1","LH 루2","RH 휀다","RH B필라","R에어백투입",
+    "RH C필라","R A필라","후드","3조1번","R도어탈거","하이드로닉체결",
+    "낚2","엔진어스","3조2번","RH 루1","RH 루2"
   ]
 };
 
-
-const DATA_V4 = {
-
-  from: "2026-05-26",
-
-  to: "2099-12-31",
-
-  baseDate: "2026-05-26",
-
-  baseTask: "LH B필라",
-
-  basePerson: "옥연",
-
-  workers: [
-    "옥연","수신","오채","은우","정훈","용남",
-    "성훈","원빈","길운",
-    "대현","진솔","준현","재덕","서진","이슬",
-    "민국","성천","충훈",
-    "영훈","갑수","기백","우빈",
-    "학현","범성","성해","응규","영환","상건"
+const DATA_V4={
+  from:"2026-05-26",to:"2099-12-31",
+  baseDate:"2026-05-26",baseTask:"LH B필라",basePerson:"옥연",
+  workers:[
+    "옥연","수신","오채","은우","정훈","용남","성훈","원빈","길운",
+    "대현","진솔","준현","재덕","서진","이슬","민국","성천","충훈",
+    "영훈","갑수","기백","우빈","학현","범성","성해","응규","영환","상건"
   ],
-
-  tasks: [
-    "LH B필라",
-    "L에어백투입",
-    "2조1번",
-    "LH C필라",
-    "SK주유구",
-    "멤버어스",
-    "LH A필라",
-    "마스터백",
-    "L도어탈거",
-    "낚1",
-    "범퍼가이드",
-    "2조2번",
-    "LH 루1",
-    "LH 루2",
-    "RH 휀다",
-    "RH B필라",
-    "R에어백투입",
-    "RH C필라",
-    "R A필라",
-    "후드",
-    "3조1번",
-    "R도어탈거",
-    "하이드로닉체결",
-    "낚2",
-    "엔진어스",
-    "3조2번",
-    "RH 루1",
-    "RH 루2"
+  tasks:[
+    "LH B필라","L에어백투입","2조1번","LH C필라","SK주유구","멤버어스",
+    "LH A필라","마스터백","L도어탈거","낚1","범퍼가이드","2조2번",
+    "LH 루1","LH 루2","RH 휀다","RH B필라","R에어백투입","RH C필라",
+    "R A필라","후드","3조1번","R도어탈거","하이드로닉체결","낚2",
+    "엔진어스","3조2번","RH 루1","RH 루2"
   ]
 };
 
-
-const DATA_V5 = {
-
-  from: "2026-05-27",
-
-  to: "2099-12-31",
-
-  baseDate: "2026-05-27",
-
-  baseTask: "LH B필라",
-
-  basePerson: "성해",
-
-  workers: [
-    "성해","응규","영환","문정","옥연","수신",
-    "오채","은우","정훈","용남",
-    "성훈","원빈","길운",
-    "대현","준현","재재","서진","이슬",
-    "민국","성천","충훈",
-    "영훈","갑수","기백","우빈",
-    "진솔","범성"
+const DATA_V5={
+  from:"2026-05-27",to:"2099-12-31",
+  baseDate:"2026-05-27",baseTask:"LH B필라",basePerson:"성해",
+  workers:[
+    "성해","응규","영환","문정","옥연","수신","오채","은우","정훈",
+    "용남","성훈","원빈","길운","대현","준현","재재","서진","이슬",
+    "민국","성천","충훈","영훈","갑수","기백","우빈","진솔","범성"
   ],
-
-  tasks: [
-    "LH B필라",
-    "L에어백투입",
-    "2조1번",
-    "LH C필라",
-    "SK주유구",
-    "멤버어스",
-    "LH A필라",
-    "마스터백",
-    "L도어탈거",
-    "낚1",
-    "범퍼가이드",
-    "2조2번",
-    "LH 루1",
-    "LH 루2",
-    "RH B필라",
-    "R에어백투입",
-    "RH C필라",
-    "R A필라",
-    "후드",
-    "3조1번",
-    "R도어탈거",
-    "하이드로닉체결",
-    "낚2",
-    "엔진어스",
-    "3조2번",
-    "RH 루1",
-    "RH 루2"
+  tasks:[
+    "LH B필라","L에어백투입","2조1번","LH C필라","SK주유구","멤버어스",
+    "LH A필라","마스터백","L도어탈거","낚1","범퍼가이드","2조2번",
+    "LH 루1","LH 루2","RH B필라","R에어백투입","RH C필라","R A필라",
+    "후드","3조1번","R도어탈거","하이드로닉체결","낚2","엔진어스",
+    "3조2번","RH 루1","RH 루2"
   ]
 };
 
-
-const DATA_V6 = {
-
-  from: "2026-07-29",
-
-  to: "2099-12-31",
-
-  baseDate: "2026-07-29",
-
-  baseTask: "LH B필라",
-
-  basePerson: "옥연",
-
-  workers: [
-    "옥연","수신","오채","은우","정훈","용남",
-    "성훈","원빈","길운",
-    "대현","준현","재덕","승호","서진","이슬",
-    "민국","성천","충훈",
-    "영훈","갑수","기백","우빈",
-    "진솔","범성","성해","응규","영환","문정"
+const DATA_V6={
+  from:"2026-07-29",to:"2099-12-31",
+  baseDate:"2026-07-29",baseTask:"LH B필라",basePerson:"옥연",
+  workers:[
+    "옥연","수신","오채","은우","정훈","용남","성훈","원빈","길운",
+    "대현","준현","재덕","승호","서진","이슬","민국","성천","충훈",
+    "영훈","갑수","기백","우빈","진솔","범성","성해","응규","영환","문정"
   ],
-
-  tasks: [
-    "LH B필라",
-    "L에어백투입",
-    "2조1번",
-    "LH C필라",
-    "SK주유구",
-    "멤버어스",
-    "LH A필라",
-    "마스터백",
-    "L도어탈거",
-    "낚1",
-    "범퍼가이드",
-    "2조2번",
-    "AS커버",
-    "LH 루1",
-    "LH 루2",
-    "RH B필라",
-    "R에어백투입",
-    "RH C필라",
-    "R A필라",
-    "후드",
-    "3조1번",
-    "R도어탈거",
-    "하이드로닉체결",
-    "낚2",
-    "엔진어스",
-    "3조2번",
-    "RH 루1",
-    "RH 루2"
+  tasks:[
+    "LH B필라","L에어백투입","2조1번","LH C필라","SK주유구","멤버어스",
+    "LH A필라","마스터백","L도어탈거","낚1","범퍼가이드","2조2번",
+    "AS커버","LH 루1","LH 루2","RH B필라","R에어백투입","RH C필라",
+    "R A필라","후드","3조1번","R도어탈거","하이드로닉체결","낚2",
+    "엔진어스","3조2번","RH 루1","RH 루2"
   ]
 };
 
-const DATA_V7 = {
-
-  from: "2026-10-19",
-
-  to: "2099-12-31",
-
-  baseDate: "2026-10-19",
-
-  baseTask: "LH B필라",
-
-  basePerson: "응규",
-
-  workers: [
-    "옥연","수신","오채","은우","정훈","용남",
-    "성훈","원빈","길운",
-    "준현","재덕","승호","서진","이슬",
-    "민국","성천","충훈",
-    "영훈","갑수","기백","우빈",
-    "진솔","범성","성해","응규","영환","대현"
+const DATA_V7={
+  from:"2026-10-19",to:"2099-12-31",
+  baseDate:"2026-10-19",baseTask:"LH B필라",basePerson:"응규",
+  workers:[
+    "옥연","수신","오채","은우","정훈","용남","성훈","원빈","길운",
+    "준현","재덕","승호","서진","이슬","민국","성천","충훈","영훈",
+    "갑수","기백","우빈","진솔","범성","성해","응규","영환","대현"
   ],
-
-  tasks: [
-    "LH B필라",
-    "L에어백투입",
-    "2조1번",
-    "LH C필라",
-    "SK주유구",
-    "멤버어스",
-    "LH A필라",
-    "마스터백",
-    "L도어탈거",
-    "낚1",
-    "범퍼가이드",
-    "2조2번",
-    "LH 루1",
-    "LH 루2",
-    "RH B필라",
-    "R에어백투입",
-    "RH C필라",
-    "R A필라",
-    "후드",
-    "3조1번",
-    "R도어탈거",
-    "하이드로닉체결",
-    "낚2",
-    "엔진어스",
-    "3조2번",
-    "RH 루1",
-    "RH 루2"
+  tasks:[
+    "LH B필라","L에어백투입","2조1번","LH C필라","SK주유구","멤버어스",
+    "LH A필라","마스터백","L도어탈거","낚1","범퍼가이드","2조2번",
+    "LH 루1","LH 루2","RH B필라","R에어백투입","RH C필라","R A필라",
+    "후드","3조1번","R도어탈거","하이드로닉체결","낚2","엔진어스",
+    "3조2번","RH 루1","RH 루2"
   ]
 };
-const DATA_V8 = {
 
-  from: "2026-10-27",
-
-  to: "2099-12-31",
-
-  baseDate: "2026-10-27",
-
-  baseTask: "LH B필라",
-
-  basePerson: "옥연",
-
-  workers: [
-    "옥연","수신","오채","은우","정훈","용남",
-    "성훈","원빈","길운",
-    "준현","재덕","승호","웅기","서진","이슬",
-    "민국","성천","충훈",
-    "영훈","갑수","기백","우빈",
-    "진솔","범성","성해","응규","영환","대현"
+const DATA_V8={
+  from:"2026-10-27",to:"2099-12-31",
+  baseDate:"2026-10-27",baseTask:"LH B필라",basePerson:"옥연",
+  workers:[
+    "옥연","수신","오채","은우","정훈","용남","성훈","원빈","길운",
+    "준현","재덕","승호","웅기","서진","이슬","민국","성천","충훈",
+    "영훈","갑수","기백","우빈","진솔","범성","성해","응규","영환","대현"
   ],
-
-  tasks: [
-    "LH B필라",
-    "L에어백투입",
-    "2조1번",
-    "LH C필라",
-    "SK주유구",
-    "멤버어스",
-    "LH A필라",
-    "마스터백",
-    "L도어탈거",
-    "낚1",
-    "범퍼가이드",
-    "2조2번",
-    "AS커버",
-    "LH 루1",
-    "LH 루2",
-    "RH B필라",
-    "R에어백투입",
-    "RH C필라",
-    "R A필라",
-    "후드",
-    "3조1번",
-    "R도어탈거",
-    "하이드로닉체결",
-    "낚2",
-    "엔진어스",
-    "3조2번",
-    "RH 루1",
-    "RH 루2"
+  tasks:[
+    "LH B필라","L에어백투입","2조1번","LH C필라","SK주유구","멤버어스",
+    "LH A필라","마스터백","L도어탈거","낚1","범퍼가이드","2조2번",
+    "AS커버","LH 루1","LH 루2","RH B필라","R에어백투입","RH C필라",
+    "R A필라","후드","3조1번","R도어탈거","하이드로닉체결","낚2",
+    "엔진어스","3조2번","RH 루1","RH 루2"
   ]
 };
 
-const DATA_V9 = {
-
-  from: "2026-11-02",
-
-  to: "2099-12-31",
-
-  baseDate: "2026-11-02",
-
-  baseTask: "LH B필라",
-
-  basePerson: "길운",
-
-  workers: [
-    "길운",
-    "준현","재덕","승호","웅기","서진","이슬",
-    "민국","성천","충훈",
-    "종명","갑수","기백","우빈",
-    "진솔","범성","성해","응규","영환","대현","옥연","수신","오채","은우","정훈","용남",
-    "성훈","원빈"
+const DATA_V9={
+  from:"2026-11-02",to:"2099-12-31",
+  baseDate:"2026-11-02",baseTask:"LH B필라",basePerson:"길운",
+  workers:[
+    "길운","준현","재덕","승호","웅기","서진","이슬","민국","성천",
+    "충훈","종명","갑수","기백","우빈","진솔","범성","성해","응규",
+    "영환","대현","옥연","수신","오채","은우","정훈","용남","성훈","원빈"
   ],
-
-  tasks: [
-    "LH B필라",
-    "L에어백투입",
-    "2조1번",
-    "LH C필라",
-    "SK주유구",
-    "멤버어스",
-    "LH A필라",
-    "마스터백",
-    "L도어탈거",
-    "낚1",
-    "범퍼가이드",
-    "2조2번",
-    "AS커버",
-    "LH 루1",
-    "LH 루2",
-    "RH B필라",
-    "R에어백투입",
-    "RH C필라",
-    "R A필라",
-    "후드",
-    "3조1번",
-    "R도어탈거",
-    "하이드로닉체결",
-    "낚2",
-    "엔진어스",
-    "3조2번",
-    "RH 루1",
-    "RH 루2"
+  tasks:[
+    "LH B필라","L에어백투입","2조1번","LH C필라","SK주유구","멤버어스",
+    "LH A필라","마스터백","L도어탈거","낚1","범퍼가이드","2조2번",
+    "AS커버","LH 루1","LH 루2","RH B필라","R에어백투입","RH C필라",
+    "R A필라","후드","3조1번","R도어탈거","하이드로닉체결","낚2",
+    "엔진어스","3조2번","RH 루1","RH 루2"
   ]
 };
 
-
-
-
-
-/* =========================
-   데이터 선택
-========================= */
-
+/* 데이터 선택 */
 function pickData(dateIso){
-  if(dateIso >= DATA_V9.from)
-    return DATA_V9;
-
-  
-  if(dateIso >= DATA_V8.from)
-    return DATA_V8;
-
-
-  if(dateIso >= DATA_V7.from)
-    return DATA_V7;
-
-  if(dateIso >= DATA_V6.from)
-    return DATA_V6;
-
-  if(dateIso >= DATA_V5.from)
-    return DATA_V5;
-
-  if(dateIso >= DATA_V4.from)
-    return DATA_V4;
-
-  if(dateIso >= DATA_V3.from)
-    return DATA_V3;
-
-  if(dateIso >= DATA_V2.from)
-    return DATA_V2;
-
+  if(dateIso>=DATA_V9.from)return DATA_V9;
+  if(dateIso>=DATA_V8.from)return DATA_V8;
+  if(dateIso>=DATA_V7.from)return DATA_V7;
+  if(dateIso>=DATA_V6.from)return DATA_V6;
+  if(dateIso>=DATA_V5.from)return DATA_V5;
+  if(dateIso>=DATA_V4.from)return DATA_V4;
+  if(dateIso>=DATA_V3.from)return DATA_V3;
+  if(dateIso>=DATA_V2.from)return DATA_V2;
   return DATA_V1;
 }
 
-
-/* =========================
-   내 이름 저장
-========================= */
-
-const MY_NAME_KEY = "t2b_my_name";
-
+/* 내 이름 저장 */
+const MY_NAME_KEY="t2b_my_name";
 
 function getMyName(){
-
-  return (
-    localStorage.getItem(MY_NAME_KEY) || ""
-  ).trim();
+  return(localStorage.getItem(MY_NAME_KEY)||"").trim();
 }
-
 
 function setMyName(v){
-
-  const name =
-    (v || "").trim();
-
+  const name=(v||"").trim();
   if(!name){
-
-    localStorage.removeItem(
-      MY_NAME_KEY
-    );
-
+    localStorage.removeItem(MY_NAME_KEY);
   }else{
-
-    localStorage.setItem(
-      MY_NAME_KEY,
-      name
-    );
-
+    localStorage.setItem(MY_NAME_KEY,name);
   }
 }
 
-
-/* =========================
-   이름 선택
-========================= */
-
+/* 이름 선택 */
 function populateMyNameSelect(){
+  const select=document.getElementById("myNameSelect");
+  if(!select)return;
 
-  const select =
-    document.getElementById(
-      "myNameSelect"
-    );
+  const picked=parseDate(document.getElementById("dayDate").value)||new Date();
+  const iso=isoLocal(picked);
+  const data=pickData(iso);
 
-  if(!select) return;
+  const names=[...data.workers].sort((a,b)=>a.localeCompare(b,"ko"));
 
+  select.innerHTML=
+    `<option value="">(선택 안 함)</option>`+
+    names.map(n=>`<option value="${n}">${n}</option>`).join("");
 
-  const picked =
-    parseDate(
-      document.getElementById("dayDate").value
-    ) || new Date();
-
-
-  const iso =
-    isoLocal(picked);
-
-  const data =
-    pickData(iso);
-
-
-  const names =
-    [...data.workers]
-      .sort((a,b)=>
-        a.localeCompare(b,"ko")
-      );
-
-
-  select.innerHTML =
-    `<option value="">(선택 안 함)</option>`
-    +
-    names.map(n =>
-      `<option value="${n}">${n}</option>`
-    ).join("");
-
-
-  const saved =
-    getMyName();
-
+  const saved=getMyName();
 
   if(saved){
-
-    const opt =
-      [...select.options]
-        .find(o=>o.value === saved);
-
-    if(opt)
-      select.value = saved;
-
+    const opt=[...select.options].find(o=>o.value===saved);
+    if(opt)select.value=saved;
   }else{
-
-    select.value = "";
-
+    select.value="";
   }
 }
-
 
 function saveMyNameFromSelect(){
-
-  const select =
-    document.getElementById(
-      "myNameSelect"
-    );
-
-  const v =
-    select ? select.value : "";
-
+  const select=document.getElementById("myNameSelect");
+  const v=select?select.value:"";
 
   if(!v){
-
     setMyName("");
-
-    alert(
-      "선택 안 함으로 저장(=삭제)"
-    );
-
+    alert("선택 안 함으로 저장(=삭제)");
   }else{
-
     setMyName(v);
-
     alert("저장 완료~!");
-
   }
 
   renderDay();
 }
-
 
 function clearMyName(){
-
   setMyName("");
 
-  const select =
-    document.getElementById(
-      "myNameSelect"
-    );
+  const select=document.getElementById("myNameSelect");
+  if(select)select.value="";
 
-  if(select)
-    select.value = "";
-
-
-  alert(
-    "저장된 내 이름을 삭제함"
-  );
-
+  alert("저장된 내 이름을 삭제함");
   renderDay();
 }
 
-
-/* =========================
-   근무/휴무
-========================= */
-
+/* 근무/휴무 */
 function isWork(d){
-
-  if(!d)
-    return false;
-
-  if(d < START)
-    return false;
-
-  if(d.getDay() === 0)
-    return false;
-
-  return !HOLIDAYS.includes(
-    isoLocal(d)
-  );
+  if(!d)return false;
+  if(d<START)return false;
+  if(d.getDay()===0)return false;
+  return !HOLIDAYS.includes(isoLocal(d));
 }
 
-
-function isRoundOff(
-  dateIso,
-  roundNum
-){
-
-  const arr =
-    ROUND_OFF[dateIso];
-
-  return !!(
-    arr &&
-    arr.includes(roundNum)
-  );
+function isRoundOff(dateIso,roundNum){
+  const arr=ROUND_OFF[dateIso];
+  return !!(arr&&arr.includes(roundNum));
 }
 
+/* 누적 라운드 계산 */
+function roundsDoneBeforeDate(data,targetDate){
+  const targetIso=isoLocal(targetDate);
+  const baseD=parseDate(data.baseDate);
+  if(!baseD)return 0;
 
-/* =========================
-   누적 라운드 계산
-========================= */
-
-function roundsDoneBeforeDate(
-  data,
-  targetDate
-){
-
-  const targetIso =
-    isoLocal(targetDate);
-
-  const baseD =
-    parseDate(data.baseDate);
-
-  if(!baseD)
-    return 0;
-
-
-  const forward =
-    targetDate >= baseD;
-
-  let sum = 0;
-
+  const forward=targetDate>=baseD;
+  let sum=0;
 
   if(forward){
+    let d=new Date(baseD.getTime());
 
-    let d =
-      new Date(baseD.getTime());
-
-
-    while(
-      isoLocal(d) < targetIso
-    ){
-
+    while(isoLocal(d)<targetIso){
       if(isWork(d)){
+        const iso=isoLocal(d);
+        let offCnt=0;
 
-        const iso =
-          isoLocal(d);
-
-        let offCnt = 0;
-
-
-        for(
-          let r=1;
-          r<=4;
-          r++
-        ){
-
-          if(
-            isRoundOff(iso,r)
-          )
-            offCnt++;
-
+        for(let r=1;r<=4;r++){
+          if(isRoundOff(iso,r))offCnt++;
         }
 
-
-        sum +=
-          (4-offCnt);
+        sum+=(4-offCnt);
       }
 
-
-      d.setDate(
-        d.getDate()+1
-      );
-
+      d.setDate(d.getDate()+1);
     }
-
 
     return sum;
-
   }else{
+    let d=new Date(targetDate.getTime());
 
-    let d =
-      new Date(
-        targetDate.getTime()
-      );
-
-
-    while(
-      isoLocal(d) <
-      isoLocal(baseD)
-    ){
-
+    while(isoLocal(d)<isoLocal(baseD)){
       if(isWork(d)){
+        const iso=isoLocal(d);
+        let offCnt=0;
 
-        const iso =
-          isoLocal(d);
-
-        let offCnt = 0;
-
-
-        for(
-          let r=1;
-          r<=4;
-          r++
-        ){
-
-          if(
-            isRoundOff(iso,r)
-          )
-            offCnt++;
-
+        for(let r=1;r<=4;r++){
+          if(isRoundOff(iso,r))offCnt++;
         }
 
-
-        sum +=
-          (4-offCnt);
+        sum+=(4-offCnt);
       }
 
-
-      d.setDate(
-        d.getDate()+1
-      );
-
+      d.setDate(d.getDate()+1);
     }
 
-
     return -sum;
-
   }
 }
 
+function performedIndexInDay(dateIso,roundNum){
+  if(isRoundOff(dateIso,roundNum))return null;
 
-function performedIndexInDay(
-  dateIso,
-  roundNum
-){
+  let idx=0;
 
-  if(
-    isRoundOff(
-      dateIso,
-      roundNum
-    )
-  )
-    return null;
-
-
-  let idx = 0;
-
-
-  for(
-    let r=1;
-    r<roundNum;
-    r++
-  ){
-
-    if(
-      !isRoundOff(
-        dateIso,
-        r
-      )
-    )
-      idx++;
-
+  for(let r=1;r<roundNum;r++){
+    if(!isRoundOff(dateIso,r))idx++;
   }
-
 
   return idx;
 }
 
+/* 스케줄 계산 */
+function getScheduleForDate(targetDate){
+  if(!isWork(targetDate))return null;
 
-/* =========================
-   스케줄 계산
-========================= */
+  const dateIso=isoLocal(targetDate);
+  const data=pickData(dateIso);
+  const workers=data.workers;
+  const tasks=data.tasks;
 
-function getScheduleForDate(
-  targetDate
-){
+  const baseTaskIdx=tasks.indexOf(data.baseTask);
+  const basePersonIdx=workers.indexOf(data.basePerson);
 
-  if(!isWork(targetDate))
-    return null;
+  if(baseTaskIdx<0||basePersonIdx<0)return null;
 
+  const offsetRounds=roundsDoneBeforeDate(data,targetDate);
 
-  const dateIso =
-    isoLocal(targetDate);
+  return workers.map((name,personIdx)=>{
+    const personDelta=personIdx-basePersonIdx;
+    const rounds=[];
 
-  const data =
-    pickData(dateIso);
+    for(let roundNum=1;roundNum<=4;roundNum++){
+      const pi=performedIndexInDay(dateIso,roundNum);
 
-
-  const workers =
-    data.workers;
-
-  const tasks =
-    data.tasks;
-
-
-  const baseTaskIdx =
-    tasks.indexOf(
-      data.baseTask
-    );
-
-
-  const basePersonIdx =
-    workers.indexOf(
-      data.basePerson
-    );
-
-
-  if(
-    baseTaskIdx < 0 ||
-    basePersonIdx < 0
-  )
-    return null;
-
-
-  const offsetRounds =
-    roundsDoneBeforeDate(
-      data,
-      targetDate
-    );
-
-
-  return workers.map(
-    (name, personIdx)=>{
-
-      const personDelta =
-        personIdx -
-        basePersonIdx;
-
-      const rounds = [];
-
-
-      for(
-        let roundNum=1;
-        roundNum<=4;
-        roundNum++
-      ){
-
-        const pi =
-          performedIndexInDay(
-            dateIso,
-            roundNum
-          );
-
-
-        if(pi === null){
-
-          rounds.push("휴무");
-
-          continue;
-        }
-
-
-        const taskIdx =
-          (
-            baseTaskIdx +
-            offsetRounds +
-            personDelta +
-            pi
-          )
-          % tasks.length;
-
-
-        rounds.push(
-          tasks[
-            (
-              taskIdx +
-              tasks.length
-            )
-            % tasks.length
-          ]
-        );
-
+      if(pi===null){
+        rounds.push("휴무");
+        continue;
       }
 
+      const taskIdx=(
+        baseTaskIdx+
+        offsetRounds+
+        personDelta+
+        pi
+      )%tasks.length;
 
-      return {
-        name,
-        rounds
-      };
-
+      rounds.push(
+        tasks[(taskIdx+tasks.length)%tasks.length]
+      );
     }
-  );
+
+    return{name,rounds};
+  });
 }
 
-
-/* =========================
-   화면 출력
-========================= */
-
+/* 화면 출력 */
 function renderDay(){
-
   updateDowLabel();
-
   populateMyNameSelect();
 
+  const d=parseDate(document.getElementById("dayDate").value);
+  const dayBody=document.getElementById("dayBody");
+  const dayWarn=document.getElementById("dayWarn");
 
-  const d =
-    parseDate(
-      document.getElementById(
-        "dayDate"
-      ).value
-    );
+  dayBody.innerHTML="";
 
-
-  const dayBody =
-    document.getElementById(
-      "dayBody"
-    );
-
-
-  const dayWarn =
-    document.getElementById(
-      "dayWarn"
-    );
-
-
-  dayBody.innerHTML = "";
-
-
-  if(
-    !d ||
-    !isWork(d)
-  ){
-
-    dayWarn.textContent =
-      "휴무일입니다.";
-
+  if(!d||!isWork(d)){
+    dayWarn.textContent="휴무일입니다.";
     return;
   }
 
-
-  const s =
-    getScheduleForDate(d);
-
+  const s=getScheduleForDate(d);
 
   if(!s){
-
-    dayWarn.textContent =
+    dayWarn.textContent=
       "스케줄 계산에 문제가 있어요. (기준/명단/작업 순서 확인 필요)";
-
     return;
   }
 
+  dayWarn.textContent="";
 
-  dayWarn.textContent = "";
+  /* 1R LH B필라 담당자를 맨 위로 정렬 */
+  const data=pickData(isoLocal(d));
+  const order=data.workers;
 
-
-  /* ==================================================
-     ⭐ 1R LH B필라 담당자를 맨 위로 정렬
-  ================================================== */
-
-  const data =
-    pickData(
-      isoLocal(d)
-    );
-
-  const order =
-    data.workers;
-
-
-  const lhBPillarPerson =
-    s.find(
-      r => r.rounds[0] === "LH B필라"
-    );
-
+  const lhBPillarPerson=s.find(
+    r=>r.rounds[0]==="LH B필라"
+  );
 
   if(lhBPillarPerson){
+    const startIdx=order.indexOf(lhBPillarPerson.name);
 
-    const startIdx =
-      order.indexOf(
-        lhBPillarPerson.name
-      );
-
-
-    if(startIdx >= 0){
-
-      const rotated = [
-
-        ...order.slice(
-          startIdx
-        ),
-
-        ...order.slice(
-          0,
-          startIdx
-        )
-
+    if(startIdx>=0){
+      const rotated=[
+        ...order.slice(startIdx),
+        ...order.slice(0,startIdx)
       ];
 
-
-      s.sort(
-        (a,b)=>{
-
-          return (
-            rotated.indexOf(a.name) -
-            rotated.indexOf(b.name)
-          );
-
-        }
-      );
-
+      s.sort((a,b)=>{
+        return rotated.indexOf(a.name)-rotated.indexOf(b.name);
+      });
     }
-
   }
 
-
-  const myName =
-    getMyName();
-
+  const myName=getMyName();
 
   s.forEach(r=>{
+    const c1=r.rounds[0]==="휴무"?"off":"round-1";
+    const c2=r.rounds[1]==="휴무"?"off":"round-2";
+    const c3=r.rounds[2]==="휴무"?"off":"round-3";
+    const c4=r.rounds[3]==="휴무"?"off":"round-4";
 
-    const c1 =
-      (r.rounds[0] === "휴무")
-      ? "off"
-      : "round-1";
+    const isMine=myName&&(r.name===myName);
 
-
-    const c2 =
-      (r.rounds[1] === "휴무")
-      ? "off"
-      : "round-2";
-
-
-    const c3 =
-      (r.rounds[2] === "휴무")
-      ? "off"
-      : "round-3";
-
-
-    const c4 =
-      (r.rounds[3] === "휴무")
-      ? "off"
-      : "round-4";
-
-
-    const isMine =
-      myName &&
-      (r.name === myName);
-
-
-    dayBody.innerHTML += `
-
-      <tr class="${isMine ? "my-row" : ""}">
-
-        <td class="name-col">
-          ${r.name}
-        </td>
-
-        <td class="${c1}">
-          ${r.rounds[0]}
-        </td>
-
-        <td class="${c2}">
-          ${r.rounds[1]}
-        </td>
-
-        <td class="${c3}">
-          ${r.rounds[2]}
-        </td>
-
-        <td class="${c4}">
-          ${r.rounds[3]}
-        </td>
-
+    dayBody.innerHTML+=`
+      <tr class="${isMine?"my-row":""}">
+        <td class="name-col">${r.name}</td>
+        <td class="${c1}">${r.rounds[0]}</td>
+        <td class="${c2}">${r.rounds[1]}</td>
+        <td class="${c3}">${r.rounds[2]}</td>
+        <td class="${c4}">${r.rounds[3]}</td>
       </tr>
-
     `;
-
   });
 
-
-  /* =========================
-     행 탭 강조
-     최대 10명
-  ========================= */
-
-  const rows =
-    dayBody.querySelectorAll("tr");
-
+  /* 행 탭 강조 - 최대 10명 */
+  const rows=dayBody.querySelectorAll("tr");
 
   rows.forEach(tr=>{
-
-    tr.addEventListener(
-      "click",
-      ()=>{
-
-        if(
-          tr.classList.contains(
-            "row-selected"
-          )
-        ){
-
-          tr.classList.remove(
-            "row-selected"
-          );
-
-          return;
-        }
-
-
-        const selected =
-          dayBody.querySelectorAll(
-            "tr.row-selected"
-          );
-
-
-        if(
-          selected.length >= 10
-        )
-          return;
-
-
-        tr.classList.add(
-          "row-selected"
-        );
-
+    tr.addEventListener("click",()=>{
+      if(tr.classList.contains("row-selected")){
+        tr.classList.remove("row-selected");
+        return;
       }
-    );
 
+      const selected=dayBody.querySelectorAll("tr.row-selected");
+      if(selected.length>=10)return;
+
+      tr.classList.add("row-selected");
+    });
   });
-
 }
 
-
-/* =========================
-   오늘 날짜
-========================= */
-
+/* 오늘 날짜 */
 function goToday(){
+  let d=new Date();
+  d=new Date(d.getFullYear(),d.getMonth(),d.getDate());
 
-  let d =
-    new Date();
+  let guard=0;
 
-
-  d =
-    new Date(
-      d.getFullYear(),
-      d.getMonth(),
-      d.getDate()
-    );
-
-
-  let guard = 0;
-
-
-  while(
-    !isWork(d) &&
-    guard < 31
-  ){
-
-    d.setDate(
-      d.getDate()+1
-    );
-
+  while(!isWork(d)&&guard<31){
+    d.setDate(d.getDate()+1);
     guard++;
-
   }
 
+  if(d<START)d=new Date(START);
 
-  if(d < START)
-    d = new Date(START);
-
-
-  document.getElementById(
-    "dayDate"
-  ).value =
-    isoLocal(d);
-
+  document.getElementById("dayDate").value=isoLocal(d);
 
   updateDowLabel();
-
   populateMyNameSelect();
-
   renderDay();
 }
 
+/* 날짜 변경 */
+document.getElementById("dayDate").addEventListener("change",()=>{
+  updateDowLabel();
+  populateMyNameSelect();
+});
 
-/* =========================
-   날짜 변경
-========================= */
-
-document
-  .getElementById("dayDate")
-  .addEventListener(
-    "change",
-    ()=>{
-
-      updateDowLabel();
-
-      populateMyNameSelect();
-
-    }
+/* 도움말 */
+document.getElementById("helpBtn").addEventListener("click",()=>{
+  alert(
+    `만든사람 : 김이슬\n버전 : ${APP_VERSION}\n최종 수정일 : ${LAST_UPDATED}`
   );
+});
 
+/* 토스트 */
+function showToast(title,desc,duration=2300){
+  const toast=document.getElementById("toast");
 
-/* =========================
-   도움말
-========================= */
-
-document
-  .getElementById("helpBtn")
-  .addEventListener(
-    "click",
-    ()=>{
-
-      alert(
-        `만든사람 : 김이슬\n버전 : ${APP_VERSION}\n최종 수정일 : ${LAST_UPDATED}`
-      );
-
-    }
-  );
-
-
-/* =========================
-   토스트
-========================= */
-
-function showToast(
-  title,
-  desc,
-  duration = 2300
-){
-
-  const toast =
-    document.getElementById(
-      "toast"
-    );
-
-
-  toast.innerHTML = `
-
-    <div class="toast-icon">
-      ✓
-    </div>
-
-    <div class="toast-title">
-      ${title}
-    </div>
-
-    <div class="toast-desc">
-      ${desc}
-    </div>
-
+  toast.innerHTML=`
+    <div class="toast-icon">✓</div>
+    <div class="toast-title">${title}</div>
+    <div class="toast-desc">${desc}</div>
   `;
 
+  toast.classList.remove("hide");
+  toast.classList.add("show");
 
-  toast.classList.remove(
-    "hide"
-  );
+  clearTimeout(toast._timer);
 
-  toast.classList.add(
-    "show"
-  );
-
-
-  clearTimeout(
-    toast._timer
-  );
-
-
-  toast._timer =
-    setTimeout(
-      ()=>{
-
-        toast.classList.remove(
-          "show"
-        );
-
-        toast.classList.add(
-          "hide"
-        );
-
-      },
-      duration
-    );
-
+  toast._timer=setTimeout(()=>{
+    toast.classList.remove("show");
+    toast.classList.add("hide");
+  },duration);
 }
 
-
-/* =========================
-   최초 실행
-========================= */
-
+/* 최초 실행 */
 renderNotice();
-
 setNotice(false);
+applyChristmasTheme();
 
-applyChuseokTheme();
-
-
-/* =========================
-   좌우 스와이프
-========================= */
-
-let touchStartX = 0;
-
-let touchEndX = 0;
-
-const SWIPE_THRESHOLD = 90;
-
+/* 좌우 스와이프 */
+let touchStartX=0;
+let touchEndX=0;
+const SWIPE_THRESHOLD=90;
 
 /* 다음/이전 근무일 */
-
 function moveWorkDay(delta){
+  let d=parseDate(document.getElementById("dayDate").value);
+  if(!d)return;
 
-  let d =
-    parseDate(
-      document.getElementById(
-        "dayDate"
-      ).value
-    );
-
-
-  if(!d)
-    return;
-
-
-  let guard = 0;
-
+  let guard=0;
 
   do{
-
-    d.setDate(
-      d.getDate()+delta
-    );
-
+    d.setDate(d.getDate()+delta);
     guard++;
+  }while(!isWork(d)&&guard<31);
 
-  }while(
-    !isWork(d) &&
-    guard < 31
-  );
-
-
-  document.getElementById(
-    "dayDate"
-  ).value =
-    isoLocal(d);
-
-
+  document.getElementById("dayDate").value=isoLocal(d);
   updateDowLabel();
 
-
-  /* 날짜 변경 피드백 */
-
-  const row =
-    document.querySelector(
-      ".date-row"
-    );
-
+  const row=document.querySelector(".date-row");
 
   if(row){
-
-    row.classList.remove(
-      "date-flash"
-    );
-
+    row.classList.remove("date-flash");
     void row.offsetWidth;
-
-    row.classList.add(
-      "date-flash"
-    );
-
+    row.classList.add("date-flash");
   }
-
 
   renderDay();
-
 }
-
 
 /* 터치 시작 */
-
-document.addEventListener(
-  "touchstart",
-  (e)=>{
-
-    if(
-      e.touches.length !== 1
-    )
-      return;
-
-    touchStartX =
-      e.touches[0].clientX;
-
-  },
-  {
-    passive:true
-  }
-);
-
+document.addEventListener("touchstart",e=>{
+  if(e.touches.length!==1)return;
+  touchStartX=e.touches[0].clientX;
+},{passive:true});
 
 /* 터치 종료 */
-
-document.addEventListener(
-  "touchend",
-  (e)=>{
-
-    touchEndX =
-      e.changedTouches[0].clientX;
-
-    handleSwipe();
-
-  },
-  {
-    passive:true
-  }
-);
-
+document.addEventListener("touchend",e=>{
+  touchEndX=e.changedTouches[0].clientX;
+  handleSwipe();
+},{passive:true});
 
 function handleSwipe(){
+  const diff=touchEndX-touchStartX;
 
-  const diff =
-    touchEndX -
-    touchStartX;
+  if(Math.abs(diff)<SWIPE_THRESHOLD)return;
 
-
-  if(
-    Math.abs(diff) <
-    SWIPE_THRESHOLD
-  )
-    return;
-
-
-  if(diff < 0){
-
-    // 왼쪽 → 다음 근무일
+  if(diff<0){
     moveWorkDay(+1);
-
   }else{
-
-    // 오른쪽 → 이전 근무일
     moveWorkDay(-1);
-
   }
-
 }
 
-
-/* =========================
-   오늘 기준 토스트
-========================= */
-
+/* 오늘 기준 토스트 */
 goToday();
 
+const today=new Date();
 
-const today =
-  new Date();
+const todayStr=
+  today.getFullYear()+"-"+
+  String(today.getMonth()+1).padStart(2,"0")+"-"+
+  String(today.getDate()).padStart(2,"0");
 
-
-const todayStr =
-  today.getFullYear()
-  + "-"
-  + String(
-      today.getMonth()+1
-    ).padStart(2,"0")
-  + "-"
-  + String(
-      today.getDate()
-    ).padStart(2,"0");
-
-
-/* ✅ 업데이트 토스트 */
-
-if(
-  todayStr <= "2026-11-09"
-){
-
-  showToast(
-    "파업 반영 완료",
-    "🍀☺️🍀"
-  );
-
+/* 업데이트 토스트 */
+if(todayStr<="2026-11-09"){
+  showToast("파업 반영 완료","🍀☺️🍀");
 }
-
 </script>
 
-
-<!-- ✅ 서비스워커 등록 -->
-
+<!-- 서비스워커 등록 -->
 <script>
-
-if(
-  "serviceWorker" in navigator
-){
-
-  window.addEventListener(
-    "load",
-    ()=>{
-
-      navigator.serviceWorker.register(
-        "sw.js"
-      );
-
-    }
-  );
-
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("sw.js");
+  });
 }
-
 </script>
-
 
 </body>
 </html>
