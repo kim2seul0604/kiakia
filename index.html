@@ -226,7 +226,10 @@ body.christmas-theme .round-4{
   color:#65717a;
 }
 
-
+body.christmas-theme .help-btn{
+  background:linear-gradient(135deg,#315f46,#244b37);
+  box-shadow:0 5px 13px rgba(40,86,64,.25);
+}
 
 body.christmas-theme .swipe-hint{
   color:#78877d;
@@ -493,9 +496,8 @@ tr.my-row td.name-col{
 /* 도움말 */
 .help-btn{
   position:fixed;
-  right:20px;
-  left: auto;
-  bottom:20px;
+  right:14px;
+  bottom:14px;
   width:44px;
   height:44px;
   border-radius:50%;
@@ -617,6 +619,20 @@ tr.my-row td.name-col{
   color:#555;
   word-break:keep-all;
 }
+/* 물음표 도움말 버튼 위치 복구 */
+body.christmas-theme .help-btn {
+  position: fixed !important;
+  left: auto !important;
+  right: 20px !important;
+  bottom: 30px !important;
+  margin: 0 !important;
+  transform: none !important;
+  z-index: 9999 !important;
+}
+
+
+
+
 </style>
 
 <!-- GA4 -->
@@ -638,6 +654,7 @@ gtag('config','G-KETWK2RT0T',{anonymize_ip:true});
       ❄ MERRY CHRISTMAS ❄
       <span class="ornament">✧</span>
     </div>
+    <div class="sub-line">TRIM 2 TEAM · WINTER EDITION</div>
   </div>
 
   <div class="card">
