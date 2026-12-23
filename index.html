@@ -596,18 +596,44 @@ tr.my-row td.name-col{
 }
 
 .toast-icon{
+
   width:72px;
+
   height:72px;
+
   margin:0 auto 18px;
+
   border-radius:50%;
-  background:linear-gradient(135deg,#4facfe,#7b5cff);
+
+  background:linear-gradient(
+
+    135deg,
+
+    #315f46,
+
+    #1f4533
+
+  );
+
   display:flex;
+
   align-items:center;
+
   justify-content:center;
+
   color:#fff;
-  font-size:42px;
+
+  font-size:38px;
+
   font-weight:900;
-  box-shadow:0 10px 25px rgba(91,114,255,.35);
+
+  box-shadow:
+
+    0 10px 25px rgba(49,95,70,.25),
+
+    0 0 0 4px rgba(216,196,155,.25);
+
+  border:2px solid #d8c49b;
 }
 
 .toast-title{
@@ -1310,7 +1336,7 @@ function showToast(title,desc,duration=2300){
   const toast=document.getElementById("toast");
 
   toast.innerHTML=`
-    <div class="toast-icon">✓</div>
+    <div class="toast-icon">🎄</div>
     <div class="toast-title">${title}</div>
     <div class="toast-desc">${desc}</div>
   `;
