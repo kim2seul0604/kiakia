@@ -797,17 +797,23 @@ document.getElementById("noticeToggle").addEventListener("click",()=>{
 });
 
 /* 크리스마스 테마 자동 적용 */
-function applyChristmasTheme(){
-  const today=new Date();
+function applyChristmasTheme() {
 
-  const month=today.getMonth()+1;
+  const today = new Date();
 
-  document.body.classList.toggle(
-    "christmas-theme",
-    month===12
-  );
+  const endDate = new Date("2026-12-29T23:59:59");
+
+  if (today <= endDate) {
+
+    document.body.classList.add("christmas-theme");
+
+  } else {
+
+    document.body.classList.remove("christmas-theme");
+
+  }
+
 }
-
 /* 날짜 유틸 */
 function parseDate(v){
   if(!v)return null;
